@@ -1,0 +1,45 @@
+{
+  "_说明": [
+    "实验平台真实接口（2026-12-07 抓包 zuxia.har 确认）。",
+    "courses：课程列表；detail：课程详情（章节 + 章节内实验，一次拿全）；images：单个实验的提交图片。",
+    "params 里的 {course_id}/{chapter_id}/{experiment_id}/{class_id}/{task_type} 会被替换。",
+    "items：响应里列表所在点路径，支持 a.b，中途是 dict 且含 data/list/items 会自动解开。",
+    "id/name 可写多个候选字段，按顺序取第一个非空的。"
+  ],
+  "courses": {
+    "method": "GET",
+    "path": "/labroom/api/CourseInfo/GetUserLabCourse",
+    "params": { "PageIndex": 1, "PageSize": 10000, "KeyWord": "" },
+    "items": "data.data",
+    "id": ["id"],
+    "name": ["courseName"],
+    "extra": { "class_id": ["classID"] }
+  },
+  "detail": {
+    "method": "GET",
+    "path": "/labroom/api/CourseInfo/GetCoursInfoByID",
+    "params": { "coursid": "{course_id}" },
+    "items": "data.courseChapters",
+    "id": ["id"],
+    "name": ["title"],
+    "subtitle": ["titleContent"],
+    "children": "labClasses",
+    "child_id": ["id"],
+    "child_name": ["title"],
+    "child_order": ["paiXu", "level"]
+  },
+  "images": {
+    "method": "GET",
+    "path": "/labroom/api/CourseInfo/GetLabTaskResult",
+    "params": {
+      "courseID": "{course_id}",
+      "chapterID": "{chapter_id}",
+      "labID": "{experiment_id}",
+      "taskType": "{task_type}",
+      "classID": "{class_id}"
+    },
+    "items": "data.stuImgs",
+    "id": ["id", "fileId"],
+    "task_type": "4"
+  }
+}
