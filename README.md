@@ -6,6 +6,7 @@
 pip install requests
 ```
 ## 使用
+[下载源码](https://github.com/wazhrrr/zuxia-spider/archive/refs/tags/v1.0.0.zip)  
 修改 login.py 中账号密码  
 运行 course_images.py 按提示选择要爬取的内容即可
 
